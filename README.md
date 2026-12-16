@@ -11,7 +11,7 @@ It is an example to read and copy, not a product: about 200 lines in `lib/`, one
 
 ```bash
 flutter pub get
-flutter run                 # Android, iOS, desktop
+flutter run                 # Android, iOS, desktop (tested with Flutter 3.44)
 flutter run -d chrome       # web: the site must allow the app's origin (rest.ini [CorsSettings])
 ```
 
