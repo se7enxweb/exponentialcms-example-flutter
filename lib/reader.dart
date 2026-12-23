@@ -25,11 +25,12 @@ class Reader {
   /// The version, the content at "/" and up to [limit] items below it.
   Future<SiteSnapshot> load({int limit = 20}) async {
     final version = await ContractApi(_api).getVersion();
-    final root = await ContentApi(_api).resolvePath('/');
-    if (version == null || root == null) {
+    final root = await ContentApi(_api).resolvePath(urlAlias: '/');
+    final location = root?.location;
+    if (version == null || root == null || location == null) {
       throw StateError('The site answered without a version or a root.');
     }
-    final locationId = root.location.id;
+    final locationId = location.id;
     final page = await ContentApi(_api).listChildren(locationId, limit: limit);
     return SiteSnapshot(
         version: version, root: root, children: page?.items ?? const []);

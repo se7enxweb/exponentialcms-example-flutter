@@ -117,9 +117,10 @@ class ContentPage extends StatelessWidget {
             children: [
               Text(content.className,
                   style: Theme.of(context).textTheme.labelLarge),
-              Text('Published ${content.published.toLocal()}'),
+              if (content.published != null)
+                Text('Published ${content.published!.toLocal()}'),
               const SizedBox(height: 12),
-              for (final field in content.fields.entries)
+              for (final field in _fields(content).entries)
                 if (field.value is String && (field.value as String).isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -131,6 +132,13 @@ class ContentPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The fields of [content] by identifier; the contract types them as a
+/// free-form object, and a JSON object arrives here as a map.
+Map<String, Object?> _fields(Content content) {
+  final fields = content.fields;
+  return fields is Map ? fields.cast<String, Object?>() : const {};
 }
 
 class _Message extends StatelessWidget {

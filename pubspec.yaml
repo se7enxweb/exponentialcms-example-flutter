@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  exponentialcms_client: ^0.0.2
+  exponentialcms_client: ^0.0.3
   http: ^1.2.0
 
 dev_dependencies:
